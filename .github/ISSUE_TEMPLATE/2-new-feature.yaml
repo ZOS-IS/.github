@@ -1,94 +1,103 @@
-name: Nouvelle fonctionnalité
-description: Demander une nouvelle fonctionnalité
+name: Demande de fonctionnalité
+description: Demander une nouvelle fonctionnalité ou une évolution logicielle
 type: "Feature"
+
 body:
+
   - type: checkboxes
     id: feat_existing_issue
     attributes:
-      label: Fonctionnalité déjà demandée ?
-      description: >-
-        Merci de vérifier qu'aucune issue présentement ouverte
-        ne propose une modification similaire.
+      label: Vérification préalable
       options:
-        - label: Ceci est une nouvelle demande
+        - label: Aucune issue ouverte ne formule déjà cette demande
           required: true
-  - type: input
-    id: feat_requester
+
+  - type: dropdown
+    id: feat_origin
     attributes:
-      label: Demandeur
-      description: Nom et organisation
-      placeholder: Prénom NOM - Organisation
+      label: Origine de la demande
+      description: Identifier la provenance initiale de la demande
+      options:
+        - Utilisateur final
+        - Assistance utilisateur
+        - Équipe technique
+        - Direction technique
+        - Direction générale
+        - Qualité et affaires réglementaires
+        - Autre
+        - Inconnue
     validations:
       required: true
+
+  - type: input
+    id: feat_reference
+    attributes:
+      label: Référence de la demande
+      description: >-
+        Référence du ticket d'assistance, de l'exigence,
+        de la demande client ou de tout autre enregistrement
+        à l'origine de la demande
+
   - type: textarea
     id: feat_description
     attributes:
-      label: Description
-      description: Description détaillée de la fonctionnalité
-      placeholder: >-
-        Les raisons pour lesquelles cette fonctionnalité est nécessaire
-        et ses caractéristiques principales
-    validations:
-      required: true
-  - type: textarea
-    id: feat_reproduction
-    attributes:
-      label: Modalités d'accès
+      label: Description du besoin
       description: >-
-        Liste des étapes permettant d'accéder à la fonctionnalité
-      placeholder: >-
-        Les modalités selon lesquelles un opérateur de test ou un utilisateur
-        final accède à la fonctionnalité
+        Décrire le contexte, le besoin auquel répond la demande,
+        les utilisateurs ou activités concernés et les bénéfices attendus
     validations:
       required: true
+
   - type: textarea
     id: feat_expected_behavior
     attributes:
       label: Comportement attendu
       description: >-
-        Description du comportement attendu
-        après la réalisation de la fonctionnalité
-      placeholder: >-
-        Les modalités selon lesquelles le système se comporte
-        après qu'un opérateur de test ou un utilisateur final a réalisé
-        les étapes d'accès à la fonctionnalité.
+        Décrire le fonctionnement attendu du logiciel,
+        les modalités d'utilisation et les résultats attendus
     validations:
       required: true
+
   - type: textarea
-    id: feat_fonctional_constraints
+    id: feat_constraints
     attributes:
       label: Contraintes
       description: >-
-        Contraintes techniques ou fonctionnelles attendues
-        lors de la réalisation
-      placeholder: >-
-        Les éventuelles contraintes anticipées
-        auxquelles porter attention
+        Indiquer les contraintes connues à prendre en compte
+        lors de la conception et de la réalisation
+      placeholder: |
+        Contraintes fonctionnelles
+        Contraintes techniques
+        Contraintes réglementaires
+        Sécurité et confidentialité
+        Compatibilité et interopérabilité
+        Performances
+
   - type: textarea
     id: feat_success
     attributes:
-      label: Critères de réussite
+      label: Critères d'acceptation
       description: >-
-        Critères permettant d'indiquer que la fonctionnalité
-        est finalisée
-      placeholder: >-
-        Liste des critères permettant de répondre à la demande et de considérer
-        la fonctionnalité comme finalisée
+        Indiquer les conditions permettant de vérifier que
+        la fonctionnalité répond au besoin exprimé.
+        Préciser si ces critères restent à définir
     validations:
       required: true
+
   - type: textarea
     id: feat_additional_context
     attributes:
-      label: Annexe
-      description: Précisions supplémentaires ou documents de référence
-      placeholder: >-
-        Les informations supplémentaires non applicables
-        aux champs ci-dessus
-  - type: textarea
-    id: feat_solutions
-    attributes:
-      label: Solution proposée
-      description: Solution proposée, si elle existe
-      placeholder: >-
-        Une solution possible au moment de la rédaction de la rédaction
-        de la demande.
+      label: Informations complémentaires
+      description: >-
+        Fournir tout élément supplémentaire utile à la compréhension,
+        à la qualification, à la conception ou à la réalisation
+        de la fonctionnalité
+      placeholder: |
+        Cas d'utilisation
+        Maquettes et illustrations
+        Références documentaires
+        Exigences associées
+        Fonctionnalités et composants concernés
+        Dépendances et prérequis
+        Solutions envisagées
+        Propositions d'implémentation
