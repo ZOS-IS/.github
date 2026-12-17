@@ -1,0 +1,108 @@
+name: Analyse d'un signal de sécurité
+description: Formaliser l'investigation et le traitement d'un signal de sécurité
+type: Security
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Confidentialité**
+
+        Ne renseignez aucune donnée de santé à caractère personnel,
+        information d'authentification ou autre donnée confidentielle.
+        Assurez-vous que les pièces jointes respectent également
+        cette consigne.
+
+        **Investigation**
+
+        Renseignez les informations dont vous disposez.
+        Si une information est inconnue ou indisponible,
+        indiquez-le explicitement.
+
+  - type: input
+    id: signal_awareness_date
+    attributes:
+      label: Date de connaissance
+      description: Date à laquelle le signal a été porté à notre connaissance
+      placeholder: AAAA-MM-JJ
+    validations:
+      required: true
+
+  - type: textarea
+    id: signal_source
+    attributes:
+      label: Source et références
+      description: Identifier le signal et ses sources documentaires
+      placeholder: |
+        Bulletin CERT-FR
+        Avis de sécurité de l'éditeur
+        Identifiants CVE
+        Rapports de sécurité
+    validations:
+      required: true
+
+  - type: textarea
+    id: signal_scope
+    attributes:
+      label: Périmètre
+      description: Identifier les éléments potentiellement concernés
+      placeholder: |
+        Composants et dépendances
+        Versions logicielles
+        Dispositifs médicaux
+        Environnements et infrastructures
+    validations:
+      required: true
+
+  - type: dropdown
+    id: signal_applicability
+    attributes:
+      label: Applicabilité
+      options:
+        - À déterminer
+        - Applicable
+        - Non applicable
+      default: 0
+    validations:
+      required: true
+
+  - type: textarea
+    id: signal_qualification
+    attributes:
+      label: Qualification
+      description: Documenter les investigations et justifier l'applicabilité
+      placeholder: |
+        Versions effectivement utilisées
+        Conditions d'exploitation
+        Exposition effective
+        Mesures de protection existantes
+        Résultats des investigations
+
+  - type: textarea
+    id: signal_impact
+    attributes:
+      label: Impacts potentiels
+      description: >-
+        Décrire les conséquences potentielles identifiées
+        sur les éléments concernés
+      placeholder: |
+        Confidentialité des données
+        Intégrité des données
+        Disponibilité du dispositif
+        Sécurité des patients
+
+  - type: textarea
+    id: signal_additional_context
+    attributes:
+      label: Informations complémentaires
+      description: >-
+        Fournir tout élément supplémentaire utile à l'investigation
+        ou au traitement du signal de sécurité
+      placeholder: |
+        Journaux et résultats de tests
+        Références documentaires
+        Références au dossier de gestion des risques
+        Mesures correctives ou compensatoires
+        Versions corrigées
+        Issues et pull requests associées
+        Actions réalisées et résultats obtenus
