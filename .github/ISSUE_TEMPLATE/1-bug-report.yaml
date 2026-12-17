@@ -1,92 +1,142 @@
-name: Rapport de bug
-description: Signaler un incident ou un bug
+name: Rapport d'anomalie
+description: Signaler une anomalie ou un incident logiciel
 type: "Bug"
+
 body:
+
   - type: checkboxes
     id: bug_existing_issue
     attributes:
-      label: Incident déjà signalé ?
-      description: >-
-        Merci de vérifier qu'aucune issue présentement ouverte
-        ne signale déjà ce problème.
+      label: Vérification préalable
       options:
-        - label: Ceci est un nouvel incident
+        - label: Aucune issue ouverte ne signale déjà cette anomalie
           required: true
-  - type: input
-    id: bug_requester
+
+  - type: dropdown
+    id: bug_origin
     attributes:
-      label: Demandeur
-      description: Nom et organisation
-      placeholder: Prénom NOM - Organisation
+      label: Origine du signalement
+      description: >-
+        Identifier la provenance initiale du signalement,
+        indépendamment de l'auteur de cette issue
+      options:
+        - Utilisateur final
+        - Assistance utilisateur
+        - Équipe technique
+        - Direction technique
+        - Direction générale
+        - Qualité et affaires réglementaires
+        - Autre
+        - Inconnue
     validations:
       required: true
+
+  - type: input
+    id: bug_reference
+    attributes:
+      label: Référence du signalement
+      description: >-
+        Référence du ticket d'assistance, du rapport de test,
+        de la réclamation ou de tout autre enregistrement
+        à l'origine du signalement
+
+  - type: dropdown
+    id: bug_environment
+    attributes:
+      label: Contexte de détection
+      description: >-
+        Environnement ou contexte technique dans lequel
+        l'anomalie a été constatée
+      options:
+        - Production
+        - Préproduction
+        - Serveur de développement
+        - Développement local
+        - Intégration technique
+        - Inconnu
+    validations:
+      required: true
+
+  - type: input
+    id: bug_version
+    attributes:
+      label: Version logicielle
+      description: |
+        Indiquer la version sur laquelle l'anomalie a été constatée
+        ou, à défaut, une référence de commit ou de build.
+
+        Renseigner « Inconnue » si cette information est indisponible.
+      placeholder: 1.2.3
+    validations:
+      required: true
+
   - type: textarea
     id: bug_description
     attributes:
       label: Description
-      description: Description détaillée du problème
-      placeholder: >-
-        Le contexte, ce qui constitue le problème, ses éventuelles causes
-        et l'impact actuel
-    validations:
-      required: true
-  - type: textarea
-    id: bug_reproduction
-    attributes:
-      label: Reproduction du problème
-      description: Liste des étapes permettant de reproduire le problème
-      placeholder: >-
-        Les modalités selon lesquelles un opérateur de test ou un utilisateur
-        final reproduit le problème
-    validations:
-      required: true
-  - type: textarea
-    id: bug_current_behavior
-    attributes:
-      label: Comportement actuel
       description: >-
-        Description du comportement actuel après la réalisation des étapes de
-        reproduction
-      placeholder: >-
-        Les modalités selon lesquelles le système se comporte
-        après qu'un opérateur de test ou un utilisateur final a réalisé
-        les étapes de reproduction.
+        Décrire le contexte de survenue de l'anomalie, le comportement
+        observé et les conséquences constatées sur le fonctionnement
+        ou l'utilisation du logiciel
     validations:
       required: true
+
   - type: textarea
     id: bug_expected_behavior
     attributes:
       label: Comportement attendu
       description: >-
-        Description du comportement attendu après la réalisation des étapes de
-        reproduction
-      placeholder: >-
-        Les modalités selon lesquelles le système se comporte
-        après qu'un opérateur de test ou un utilisateur final a réalisé
-        les étapes de reproduction.
+        Décrire le comportement que le logiciel devrait adopter
+        dans les circonstances décrites
     validations:
       required: true
-  - type: textarea
-    id: bug_demonstration
+
+  - type: dropdown
+    id: bug_frequency
     attributes:
-      label: Démonstration visuelle
-      description: Captures d'écran ou vidéos démontrant le problème
-      placeholder: >-
-        Les éléments graphiques permettant à un intervenant de reproduire ou
-        déterminer avec plus de précision le problème.
+      label: Fréquence d'occurrence
+      description: Caractériser la fréquence constatée de l'anomalie
+      options:
+        - Systématique
+        - Intermittente
+        - Occurrence unique constatée
+        - Inconnue
+    validations:
+      required: true
+
+  - type: textarea
+    id: bug_reproduction
+    attributes:
+      label: Reproduction
+      description: >-
+        Indiquer les préconditions et les étapes permettant de
+        reproduire l'anomalie.
+        Préciser si l'anomalie n'a pas pu
+        être reproduite ou si les modalités de reproduction
+        sont inconnues
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
   - type: textarea
     id: bug_additional_context
     attributes:
-      label: Annexe
-      description: Précisions supplémentaires ou documents de référence
-      placeholder: >-
-        Les informations supplémentaires non applicables
-        aux champs ci-dessus
-  - type: textarea
-    id: bug_solutions
-    attributes:
-      label: Solution proposée
-      description: Solution proposée, si elle existe
-      placeholder: >-
-        Une solution possible au moment de la rédaction de la rédaction
-        de la demande.
+      label: Informations complémentaires
+      description: >-
+        Fournir tout élément supplémentaire utile à la compréhension,
+        à la qualification, à l'investigation ou à la résolution
+        de l'anomalie
+      placeholder: |
+        Date et heure de survenue
+        Périmètre affecté
+        Captures d'écran et vidéos
+        Messages d'erreur et journaux
+        Configuration technique
+        Versions des composants et dépendances
+        Références documentaires
+        Hypothèses et résultats d'investigation
+        Contournements et solutions envisagées
+        etc.

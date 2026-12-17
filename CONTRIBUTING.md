@@ -48,12 +48,12 @@ Résumé rapide du document :
 
 #### `main`
 - Branche dédiée à la **production**.
-- Cette branche est protégée :- Aucun commit direct n’est autorisé, sauf hotfix spécifiquement autorisé.
-  - Aucun merge manuel n’est autorisé.
+- Cette branche est protégée :- Aucun commit direct n'est autorisé, sauf hotfix spécifiquement autorisé.
+  - Aucun merge manuel n'est autorisé.
   - **Seules les Pull Requests créées automatiquement par le flux de release peuvent y être intégrées.**
 
 #### `release/**`
-- Branches générées automatiquement lors d’un push de tag (`x.y.z` ou `vx.y.z`).
+- Branches générées automatiquement lors d'un push de tag (`x.y.z` ou `vx.y.z`).
 - Elles servent de base à la recette et à la préparation de la mise en production.
 - Elles ne doivent pas être modifiées manuellement.
 - Une PR `[RELEASE] <version>` est créée automatiquement depuis cette branche vers `main`.
@@ -89,7 +89,7 @@ Un guide exhaustif concernant le rebase est [disponible sur Nextcloud](https://t
 
 ### 1.3 Obtenir une branche distante
 
-Lorsqu'une branche existe sur le dépôt distant (GitHub) mais n’est pas encore présente dans votre dépôt local, il est nécessaire de la **récupérer explicitement**.
+Lorsqu'une branche existe sur le dépôt distant (GitHub) mais n'est pas encore présente dans votre dépôt local, il est nécessaire de la **récupérer explicitement**.
 
 Cette opération peut se faire de manière sécurisée et conforme au présent guide, à l'aide d'une des séquences suivantes, où nous supposons l'obtention de la branche : `feat/rbac`
 
@@ -118,7 +118,7 @@ git checkout -b type/local-branch origin/distant-branch
   - `git checkout -b feat/rbac origin/develop`
 2. Créer une branche individuelle à partir de la branche intermédiaire (voir [Branches individuelles](#23-les-branches-individuelles)) : `feat/roles-handler`
   - `git checkout -b feat/roles-handler origin/feat/rbac`
-  - Si la branche intermédiaire n’existe pas encore, reportez-vous à la création d'une [branche intermédiaire](#22-la-branche-intermédiaire)
+  - Si la branche intermédiaire n'existe pas encore, reportez-vous à la création d'une [branche intermédiaire](#22-la-branche-intermédiaire)
 
 ### 1.5 Supprimer une branche
 
@@ -172,30 +172,30 @@ git checkout --detach \
 
 ## 2. Stratégie de développement
 
-Cette section explique **comment contribuer à l'évolution de la base de code** à l’intérieur d’un sprint.
+Cette section explique **comment contribuer à l'évolution de la base de code** à l'intérieur d'un sprint.
 
 ### 2.1 Avant de commencer : le sprint
 
 1. Un sprint commence par une réunion de **sprint planning**.
-2. Dès ce moment, toutes les contributions réalisées jusqu’à la **sprint review** sont considérées comme appartenant au sprint en cours.
+2. Dès ce moment, toutes les contributions réalisées jusqu'à la **sprint review** sont considérées comme appartenant au sprint en cours.
 
 ### 2.2 La branche intermédiaire
 
-Au début du sprint, l’équipe concernée crée une **branche intermédiaire**, héritée de `develop`.
-  - Cette branche représente *l’espace de travail du sprint*.
+Au début du sprint, l'équipe concernée crée une **branche intermédiaire**, héritée de `develop`.
+  - Cette branche représente *l'espace de travail du sprint*.
   - Elle est nommée conformément à la section [Format des noms de branches](#format-des-noms-de-branches) du présent guide.
 
 ### 2.3 Les branches individuelles
 
 Chaque contributeur crée sa **branche individuelle de travail** depuis la branche intermédiaire.
-  - Cette branche représente *l’espace de travail du développeur*.
+  - Cette branche représente *l'espace de travail du développeur*.
   - Elle est nommée conformément à la section [Format des noms de branches](#format-des-noms-de-branches) du présent guide.
 
 ### 2.4 Les Pull Requests
 
-Lorsqu’une branche individuelle est terminée  :
+Lorsqu'une branche individuelle est terminée  :
   - Le développeur ouvre une **PR vers la branche intermédiaire**.
-  - L’intégration doit se faire selon la politique **Squash & merge**
+  - L'intégration doit se faire selon la politique **Squash & merge**
    Le squash permet de garantir que chaque fonctionnalité est intégrée par un seul commit, ce qui facilite le changelog et permet un historique plus propre.
 
 Les PR doivent strictement respecter le flux suivant :
@@ -206,7 +206,7 @@ Les PR doivent strictement respecter le flux suivant :
 
 Lorsque la sprint review est terminée :
   - La branche intermédiaire est intégrée dans `develop`.
-  - L’intégration doit se faire selon la politique **Squash & merge**
+  - L'intégration doit se faire selon la politique **Squash & merge**
   - Le squash permet de garantir que chaque fonctionnalité est intégrée par un seul commit, ce qui facilite le changelog et permet un historique plus propre.
 
 ### 2.6 Règles essentielles
@@ -230,10 +230,10 @@ Pour assurer un changelog clair et lisible automatiquement, **merci de nommer vo
 
 ### 3.1 Exemples :
 - `[FIX] Correction de la couleur des graphiques oxygène`
-- `[FEAT] Ajout d’un filtre sur les patients inactifs`
+- `[FEAT] Ajout d'un filtre sur les patients inactifs`
 - `[REFACTOR] Nettoyage du composant Dashboard`
 - `[CHORE] Mise à jour des dépendances`
-- `[DOC] Ajout d’une section dans le README`
+- `[DOC] Ajout d'une section dans le README`
 
 ### 3.2 Types acceptés
 
@@ -285,7 +285,7 @@ type/description-concise
 
 ### 4.3 Règles importantes
 
-1. **Pas d’espaces ni de caractères spéciaux** dans les noms de branches (utiliser des `-` et des `_` comme séparateur).
+1. **Pas d'espaces ni de caractères spéciaux** dans les noms de branches (utiliser des `-` et des `_` comme séparateur).
 2. Toute branche de développement est basée sur develop.
 3. Toute branche de hotfix est basée sur main.
 4. Ne pas utiliser `git pull` → préférer `git fetch && git rebase`.
