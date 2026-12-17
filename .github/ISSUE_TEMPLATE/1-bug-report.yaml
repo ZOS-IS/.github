@@ -4,6 +4,22 @@ type: "Bug"
 
 body:
 
+  - type: markdown
+    attributes:
+      value: |
+        **Confidentialité**
+
+        Ne renseignez aucune donnée de santé à caractère personnel,
+        information d'authentification ou autre donnée confidentielle.
+        Assurez-vous que les pièces jointes respectent également
+        cette consigne.
+
+        **Modalités de signalement**
+
+        Renseignez les informations dont vous disposez.
+        Si une information est inconnue ou indisponible,
+        indiquez-le explicitement.
+
   - type: checkboxes
     id: bug_existing_issue
     attributes:
